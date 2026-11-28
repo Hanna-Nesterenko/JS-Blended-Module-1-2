@@ -10,3 +10,18 @@ function calculateSubtotal(price, quantity) {
 console.log(calculateSubtotal(250, 3)); // 750
 console.log(calculateSubtotal(120, 1)); // 120
 console.log(calculateSubtotal(250, 0)); // 0
+
+///Етап 2 — Знижка постійного клієнта
+function calculateDiscount(subtotal, isPremium) {
+  if (isPremium && subtotal >= 1000) {
+    return subtotal * 0.1;
+  } else if (isPremium && subtotal < 1000) {
+    return subtotal * 0.05;
+  } else {
+    return 0;
+  }
+}
+console.log(calculateDiscount(1200, true)); // 120
+console.log(calculateDiscount(800, true)); // 40
+console.log(calculateDiscount(1200, false)); // 0
+console.log(calculateDiscount(0, true)); // 0
